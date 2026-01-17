@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo Application</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 Todo Application</h1>
+
+    <form method="POST" action="/add">
+        <input type="text" name="title" placeholder="Enter new task" required>
+        
+        <select name="priority">
+            <option value="0">Low</option>
+            <option value="5">Medium</option>
+            <option value="10">High</option>
+        </select>
+
+        <button type="submit">Add Task</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li class="{{ 'done' if task.completed else '' }}">
+            <span>
+                {{ task.title }}
+                <small>(Priority: {{ task.priority }})</small>
+            </span>
+
+            <div class="actions">
+                <a href="/toggle/{{ task.id }}">✔</a>
+                <a href="/delete/{{ task.id }}">🗑</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>

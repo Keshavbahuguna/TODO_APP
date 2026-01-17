@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>📝 My Todo App</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Todo List</h1>
+
+        <form class="task-form" method="POST" action="/add">
+            <input type="text" name="title" placeholder="Enter your task..." required>
+            <input type="date" name="due_date" required>
+
+            <select name="priority">
+                <option value="0">Low Priority 🔹</option>
+                <option value="5">Medium Priority 🟠</option>
+                <option value="10">High Priority 🔴</option>
+            </select>
+
+            <button type="submit">Add Task</button>
+        </form>
+
+        <ul class="task-list">
+            {% for task in tasks %}
+            <li class="task-card {{ 'done' if task.completed else '' }} 
+                {% if task.priority == 10 %}high{% elif task.priority == 5 %}medium{% else %}low{% endif %}">
+                
+                <div class="task-info">
+                    <h3>{{ task.title }}</h3>
+                    <p>📅 Due: {{ task.due_date }}</p>
+                    <p>🔥 Priority: {{ task.priority }}</p>
+                </div>
+
+                <div class="task-actions">
+                    <a class="toggle-btn" href="/toggle/{{ task.id }}">✔</a>
+                    <a class="delete-btn" href="/delete/{{ task.id }}">🗑</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
